@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Base Template{% endblock %}</title>
+    {% block stylesheet %}<link rel="stylesheet" href="{{ url_for('static',filename='css/home.css') }}">{% endblock %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
+    <link rel="shortcut icon" href="{{ url_for('static',filename='images/icon.ico') }}" type="image/x-icon">
+</head>
+<body>
+    <div class="nav-bar" style="position: static;z-index:11111;">
+        <div class="logo"></div>
+        <h4>erit Matrix</h4>
+        <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('watchlist') }}">Watchlist</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            <li><a href="{{ url_for('aboutus') }}">About Us</a></li>
+            <li><a href="{{ url_for('logout') }}" onclick="logout()">Logout</a></li>
+        </ul>
+    </div>
+    {% block content %}{% endblock %}
+    <script>
+        function logout(){
+            window.close()
+        }
+    </script>
+</body>
+</html>

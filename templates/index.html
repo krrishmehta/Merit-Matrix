@@ -1,0 +1,51 @@
+{% extends 'landing-base.html' %}
+
+{% block stylesheet %}<link rel="stylesheet" href="{{ url_for('static',filename='css/index.css') }}">{% endblock %}
+
+{% block title %}Merit-Matrix Login{% endblock %}
+
+{% block content %}
+    <div class="wrap">
+        <div class="welcome-msg">
+            <div class="welcome">
+                <span id="welcome"><b id="welcome-bold"></b></span><br>
+                <span id="msg"><b>To The Merit Matrix Website.</b></span><br>
+                <p id="web-info">Find the best college for you with AI-driven suggestions based on your percentage and academic strengths..</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="tab">
+                <button id="login-tab-btn" class="tab-btn" onclick="loginTab()">
+                    <span>Login</span>
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                </button>
+
+                <button id="signup-tab-btn" class="tab-btn" onclick="signupTab()">
+                    <span>Sign-up</span>
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                </button>
+            </div>
+
+            <div class="sub-container" id="login-signup-container">
+                <h1>Login</h1>
+                <div class="email">
+                    <input type="text" class="email-input" required id="email" placeholder="your@email.com">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="password">
+                    <input type="password" class="password-input" required id="password" placeholder="enter your password">
+                    <i class="fa-solid fa-eye-slash" onclick="togglePassword()" id="password-eye"></i>
+                </div>
+                <div class="forget-have-account">
+                    <a class="forgot-pass" id="forgot-pass"><span style="cursor: default;">Forgot Password?</span></a>
+                    <a class="have-account" id="have-account"><span onclick="signupTab()" style="cursor: default;">Don't have account?</span></a>
+                </div>
+                <div class="submit-btn">
+                    <button type="submit" class="submit" id="submit" onclick="loginCheckData()">SUBMIT</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/index.js') }}"></script>
+{% endblock %}

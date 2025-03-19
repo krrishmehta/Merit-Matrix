@@ -1,0 +1,17 @@
+{% extends 'landing-base.html' %}
+
+{% block title %}Merit Matrix-Contact{% endblock %}
+
+{% block stylesheet %}<link rel="stylesheet" href="{{ url_for('static',filename='css/index.css') }}">{% endblock %}
+
+{% block content %}
+<div class="contact-warp" style="display: flex;justify-content:center;min-height:94vh;align-items:center;background-color:whitesmoke;position:absolute;top:6vh;width:100%;">
+    <div class="contact-container" style="border:2px solid orange;height:380px;width:400px;display:flex;flex-direction:column;justify-content:center;min-height:380px;align-items:center;border-radius:10px;background-color:white;box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)">
+        <h1 style="font-size:27px;position:relative;top:-20px;font-family:'Poppins', sans-serif;border-bottom:3px solid black;">Contact</h1>
+        <input type="email" name="email" id="email" placeholder="Enter your email" autocomplete="email" style="width:80%;height:25px;border-radius:5px;font-family:'Poppins', sans-serif;margin-bottom:20px;outline:none;padding:0px 5px;border:2px solid black;font-size:13px;background-color:white;" required>
+        <textarea name="content" id="content" placeholder="Enter your problem." style="width:80%;height:170px;resize:none;padding:5px;border-radius:10px;border:2px solid black;font-family: 'Poppins', sans-serif;outline:none;" maxlength="600" required></textarea>
+        <button type="submit" style="width:190px;height:22px;margin-top:20px;background-color:black;color:white;border:2px solid orange;border-radius:5px;font-family:'Poppins', sans-serif;outline:none;" onclick="problemForm()">SUBMIT</button>
+    </div>
+</div>
+<script src="{{ url_for('static',filename='js/contact-landing.js') }}"></script>
+{% endblock %}

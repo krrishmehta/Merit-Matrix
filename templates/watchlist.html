@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Merit Matrix-Watchlist{% endblock %}
+{% block stylesheet %}
+<link rel="stylesheet" href="{{ url_for('static',filename='css/home.css') }}">
+<link rel="shortcut icon" href="../static/images/icon.ico" type="image/x-icon">
+{% endblock %}
+{% block content %}
+<style>
+    .cont2{
+        width: 100%;
+        height: 100%;
+        background-color: white;
+        position: absolute;
+        top: 12vh;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        align-items: center;
+    }
+
+    .card-container{
+        display: grid;
+        grid-template-columns: auto auto auto;
+    }
+
+    .section{
+        width: 100%;
+        height: 10vh;
+        background-color: white;
+    }
+
+    .footer{
+        width: 100%;
+        height: 10vh;
+        background-color: white;
+    }
+</style>
+<div class="cont2">
+    <div class="section"></div>
+    <div class="card-container" id="card-container">
+        {% if watchlist_details %}
+            {% for item in watchlist_details %}
+            <div class="card">
+                <span>Name: {{ item[0] }}</span>
+                <button><i class="fa-solid fa-heart" id="wishlist{{ item[1] }}" onclick="removeWishList('{{ item[1] }}','{{ item[0] }}','{{ item[3] }}','{{ item[5] }}','{{ item[2] }}','{{ item[4] }}')"></i></button>
+                <div class="subcard">
+                    <span>Code: {{ item[2] }}</span>
+                    <span>Percentage: {{ item[4] }}</span>
+                    <span>Branch: {{ item[3] }}</span>
+                    <span><a href="{{ item[5] }}" target="_blank">Read more...</a></span>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <span style="font-family: 'Poppins', sans-serif;border-bottom:3px solid orange;">No data found</span>
+        {% endif %}
+    </div>
+    <div class="footer"></div>
+</div>
+<script src="{{ url_for('static',filename='js/watchlist.js') }}"></script>
+{% endblock %}

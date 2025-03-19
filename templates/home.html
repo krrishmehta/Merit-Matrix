@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Merit Matrix-Home{% endblock %}
+
+{% block stylesheet %}
+<link rel="stylesheet" href="{{ url_for('static',filename='css/home.css') }}">
+{% endblock %}
+
+{% block content %}
+    <div class="wrap" id="wrap">
+        <div class="cont1">
+            <div class="container">
+                <h1>Search</h1>
+                <input type="number" class="percent-input" id="percent-input" placeholder="" required>
+                <div class="percent-placeholder">Enter your percent</div>
+                <select name="category" id="category" required>
+                    <option value="None" class="choice">Select your category</option>
+                    <option value="OPEN" class="choice">Open</option>
+                    <option value="OBC" class="choice">OBC</option>
+                    <option value="SC" class="choice">SC</option>
+                    <option value="ST" class="choice">ST</option>
+                </select>
+                <select name="branch" id="branch" required>
+                    <option value="None" class="choice">Select your branch</option>
+                    {% for key,value in branches.items() %}
+                        <option value="{{ key }}" class="choice">{{ key }}</option>
+                    {% endfor %}
+                </select>
+                <button class="submit" type="submit" onclick="search()">SUBMIT</button>
+            </div>
+        </div>
+        <div class="cont2">
+            <div class="section"></div>
+            <div class="loading-bar" id="loading-bar" style="height:50vh;width: 100%;display: flex;justify-content:center;align-items:center;min-height: 50vh;">
+                <span class="loading" id="loading" style="font-family:'Poppins', sans-serif;border-bottom:3px solid orange;font-size:20px;"></span>
+            </div>
+            <div class="card-container" id="card-container"></div>
+        </div>
+    </div>
+    <script src="{{ url_for('static',filename='js/home.js') }}"></script>
+{% endblock %}

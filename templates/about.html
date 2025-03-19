@@ -1,0 +1,43 @@
+{% extends 'landing-base.html' %}
+
+{% block title %}Merit Matrix-About Us{% endblock %}
+
+{% block stylesheet %}<link rel="stylesheet" href="{{ url_for('static',filename='css/index.css') }}">{% endblock %}
+
+{% block content %}
+<div class="wrap_content" style="width: 100%;height:90vh;display:flex;justify-content:center;min-height:90vh;align-items:center;">
+    <div class="details" style="width: 120vh;display:flex;flex-direction:column;justify-content:center;height:90vh;margin-top:40vh;">
+            <h2 style="font-family: 'Poppins', sans-serif;"><span style="border-bottom:3px solid orange;">About Us</span></h2>
+            <p style="font-family: 'Poppins', sans-serif;font-size:14px;border-left:3px solid orange;padding:3px">MSBTE Merit Matrix is a web-based college search platform designed to help students in Maharashtra find the best colleges based on their academic performance, caste category, and location. Our platform simplifies the admission process by providing an accurate and real-time list of colleges that match a student's eligibility, ensuring they make well-informed decisions about their future education.</p><br><br>
+
+            <h2 style="font-family: 'Poppins', sans-serif;"><span style="border-bottom:3px solid orange;">Our Mission</span></h3>
+                <p style="font-family: 'Poppins', sans-serif;font-size:14px;border-left:3px solid orange;padding:3px">Our mission is to empower students by offering an easy-to-use platform that provides transparent, data-driven, and reliable college recommendations. We aim to bridge the gap between students and educational institutions by ensuring that every student can access the best opportunities based on their academic merit and reservation criteria.</p><br><br>
+
+            <h2 style="font-family: 'Poppins', sans-serif;"><span style="border-bottom:3px solid orange;">What We Offer</span></h3>
+                <p style="font-family: 'Poppins', sans-serif;font-size:14px;border-left:3px solid orange;padding:3px">1.Cutoff-Based College Search – Find colleges based on percentage, category, and district. <br>
+            2. Real-Time Data – Get updated cutoff scores and admission details for colleges in Maharashtra. <br>
+            3. Interactive Filtering & Sorting – Compare colleges based on rankings, locations, and courses offered. <br>
+            4. Graphical Analysis – View cutoff trends from previous years to assess admission chances. <br>
+            5. Secure & Reliable – Your data is protected with secure authentication and encryption.</p><br><br>
+
+            <h2 style="font-family: 'Poppins', sans-serif;"><span style="border-bottom:3px solid orange;">How It Works</span></h3>
+                <p style="font-family: 'Poppins', sans-serif;font-size:14px;border-left:3px solid orange;padding:3px">1. Enter your 10th-grade percentage, caste category, and district. <br>
+            2. Our system processes the data and fetches matching colleges. <br>
+            3. View a detailed list of colleges with cutoff marks and available courses. <br>
+            4. Sort and filter results based on preferences like location, fees, and course type. <br>
+            5. Analyze previous years' cutoff trends to make an informed decision.</p><br><br>
+
+            <h2 style="font-family: 'Poppins', sans-serif;"><span style="border-bottom:3px solid orange;">Why Choose Us?</span></h3>
+                <p style="font-family: 'Poppins', sans-serif;font-size:14px;border-left:3px solid orange;padding:3px"> 1. Fast & Accurate – Get instant results based on real-time database queries. <br>
+            2. Data-Driven Insights – Analyze past cutoff trends with interactive charts. <br>
+            3. Secure Platform – We prioritize data security and privacy. <br>
+            4. Mobile-Friendly – Use the platform on any device for seamless accessibility.</p><br><br>
+
+            <h2 style="font-family: 'Poppins', sans-serif;"><span style="border-bottom:3px solid orange;">Contact Us</span></h3>
+                <p style="font-family: 'Poppins', sans-serif;font-size:14px;border-left:3px solid orange;padding:3px">  Email: <a href="mailto:msbtemeritmatrix@gmail.com" style="color:black;font-family:'Poppins', sans-serif;text-decoration:none;border-bottom: 2px solid black;">msbtemeritmatrix@gmail.com</a><br>
+            Website: www.msbtemeritmatrix.com <br>
+            Location: Maharashtra, India</p><br><br>
+        </p>
+    </div>
+</div>
+{% endblock %}

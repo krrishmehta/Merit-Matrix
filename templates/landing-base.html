@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    {% block stylesheet %}<link rel="stylesheet" href="{{ url_for('static',filename='css/index.css') }}">{% endblock %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
+    <link rel="shortcut icon" href="{{ url_for('static',filename='images/icon.ico') }}" type="image/x-icon">
+</head>
+<body>
+    <div class="navigation-bar">
+        <div class="logo">
+            <div class="logo-image"></div>
+            <div class="web-name"><span>erit Matrix</span></div>
+        </div>
+        <ul>
+            <a href="/"><li class="nav" id="home">Home</li></a>
+            <a href="{{ url_for('about') }}"><li class="nav" id="about-us">About Us</li></a>
+            <a href="{{ url_for('landcontact') }}"><li class="nav" id="contact">Contact</li></a>
+        </ul>
+    </div>
+    {% block content %}{% endblock %}
+</body>
+</html>

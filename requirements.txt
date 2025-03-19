@@ -1,0 +1,12 @@
+flask
+flask-login
+pdfplumber
+scikit-learn
+json
+pandas
+tqdm
+Flask-Mail
+mysql-connector-python
+bs4
+requests
+gunicorn
