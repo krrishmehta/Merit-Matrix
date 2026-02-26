@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/admin-forgot-pass.css') }}">
+</head>
+<body>
+    <div class="tabs">
+        <div class="icon-name">
+            <div class="logo"></div>
+            <div class="name">Krrish Manoj Mehta</div>
+        </div>
+        <div class="tab-list">
+            <ul>
+                <li><a href="{{ url_for('user_data') }}">User Data</a></li>
+                <li><a href="{{ url_for('admin_data') }}">Admin Data</a></li>
+                <li><a href="{{ url_for('user_complaint') }}">User Complaint</a></li>
+                <li><a href="{{ url_for('add_admin') }}">Add Admin</a></li>
+                <li><a href="{{ url_for('forgot_pass') }}">Forgot Password</a></li>
+                <li><a href="#">Logout</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="container">
+        <div class="block">
+            <h1 class="forgot-pass">Forgot Pass</h1>
+            <div class="input-details">
+                <input type="email" name="email" id="email" placeholder="enter your email" required>
+                <input type="password" name="password" id="password" class="password" required placeholder="enter new password">
+                <input type="password" name="cnf-password" id="cnf-password" class="cnf-password" required placeholder="enter confirm password">
+                <button class="add" onclick="update()">Update</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        function update(){
+            let password = document.getElementById("password").value;
+            let cnf_password = document.getElementById("cnf-password").value;
+            let email = document.getElementById("email").value;
+            if(password==cnf_password){
+                fetch('/admin/forgot_pass',{
+                    method: 'POST',
+                    headers: {
+                        'Content-Type':'application/json'
+                    },
+                    body: JSON.stringify({'email':email,'password':password})
+                })
+                .then(response => response.json())
+                .then(data =>{
+                    if(data.success){
+                        alert("Password Changed");
+                    }
+                    else{
+                        alert("Password not changed");
+                    }
+                })
+                .catch(error => console.log(error))
+            }
+            else{
+                console.log("Not Same")
+            }
+        }
+    </script>
+</body>
+</html>

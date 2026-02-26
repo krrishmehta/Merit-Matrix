@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/admin_data_base.css') }}">
+</head>
+<body>
+    <div class="tabs">
+        <div class="icon-name">
+            <div class="logo"></div>
+            <div class="name">Krrish Manoj Mehta</div>
+        </div>
+        <div class="tab-list">
+            <ul>
+                <li><a href="{{ url_for('user_data') }}">User Data</a></li>
+                <li><a href="{{ url_for('admin_data') }}">Admin Data</a></li>
+                <li><a href="{{ url_for('user_complaint') }}">User Complaint</a></li>
+                <li><a href="{{ url_for('add_admin') }}">Add Admin</a></li>
+                <li><a href="{{ url_for('forgot_pass') }}">Forgot Password</a></li>
+                <li><a href="#">Logout</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="container">
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name
+                </th>
+                <th>Email</th>
+                <th>Password</th>
+            </tr>
+            {% for item in details %}
+                <tr>
+                    <td>{{ item[0] }}</td>
+                    <td>{{ item[1] }}</td>
+                    <td>{{ item[2] }}</td>
+                    <td>{{ item[3] }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

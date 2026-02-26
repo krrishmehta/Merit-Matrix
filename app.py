@@ -6,9 +6,12 @@ import time
 import json
 import requests
 from bs4 import BeautifulSoup
+from dotenv import load_dotenv, find_dotenv
+import os
 
+load_dotenv(find_dotenv())
 app = Flask(__name__)
-app.secret_key = "secretsuperkey"
+app.secret_key = os.getenv("SECRET_KEY")
 login_manager = LoginManager(app)
 login_manager.login_view = "login"
 
@@ -195,3 +198,41 @@ def logout():
     logout_user()
     session.clear()
     return redirect(url_for('index'))
+
+@app.route('/admin',methods=['POST','GET'])
+def admin():
+    pass
+
+@app.route('/admin/user_data',methods=['GET','POST'])
+def user_data():
+    data = db.showUsers()
+    return render_template("admin_user_data_base.html",usersdata=data)
+
+@app.route("/admin/admin_data",methods=['GET','POST'])
+def admin_data():
+    data = db.showAdmin()
+    return render_template("admin_data_base.html",details=data)
+
+@app.route("/admin/user_complaint",methods=['GET','POST'])
+def user_complaint():
+    data = db.showComplaint()
+    return render_template("admin_userComplaint.html",complaints=data)
+
+@app.route('/admin/add_admin',methods=['GET','POST'])
+def add_admin():
+    if request.method=='POST':
+        data = request.get_json()
+        check = db.addAdmin(data['name'],data['email'],data['password'])
+        return jsonify({'success':check})
+    return render_template("add_admin.html")
+
+@app.route('/admin/forgot_pass',methods=['POST','GET'])
+def forgot_pass():
+    if request.method == 'POST':
+        data = request.get_json()
+        output = db.Update(data['email'],data['password'])
+        return jsonify({'success':output})
+    return render_template("admin_forgot_pass.html")
+
+if __name__ == '__main__':
+    app.run(debug=True)

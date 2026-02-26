@@ -10,3 +10,4 @@ mysql-connector-python
 bs4
 requests
 gunicorn
+python-dotenv

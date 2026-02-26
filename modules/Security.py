@@ -53,6 +53,15 @@ class Database:
                           content VARCHAR(700) NOT NULL
                       ) 
                        ''')
+        
+        cursor.execute('''
+                      CREATE TABLE IF NOT EXISTS admin(
+                          id INT AUTO_INCREMENT PRIMARY KEY,
+                          email VARCHAR(225) NOT NULL,
+                          name VARCHAR(225) NOT NULL,
+                          password VARCHAR(225) NOT NULL
+                      ) 
+                       ''')
         self.conn.commit()
         
     def encrypt(self,password:str):
@@ -166,6 +175,79 @@ class Database:
             return True
         except Exception as e:
             return False
+        
+    def showUsers(self):
+        try:
+            cursor = self.conn.cursor()
+            cursor.execute('''
+                          SELECT * FROM  users;
+                           ''')
+            data = cursor.fetchall()
+            return data
+        except Exception as e:
+            return None
+        
+    def showComplaint(self):
+        try:
+            cursor = self.conn.cursor()
+            cursor.execute('''
+                          SELECT * FROM  problemform;
+                           ''')
+            data = cursor.fetchall()
+            return data
+        except Exception as e:
+            return None
+        
+    def addAdmin(self,name:str,email:str,password:str):
+        try:
+            cursor = self.conn.cursor()
+            if self.adminExist(email):
+                return False
+            else:
+                cursor.execute('''
+                            INSERT INTO admin(name,email,password) VALUES (%s,%s,%s);
+                            ''',(name,email,self.encrypt(password)))
+                self.conn.commit()
+                return True
+        except Exception as e:
+            return False
+        
+    def showAdmin(self):
+        try:
+            cursor = self.conn.cursor()
+            cursor.execute('''
+                          SELECT * FROM  admin;
+                           ''')
+            data = cursor.fetchall()
+            return data
+        except Exception as e:
+            return None
+        
+    def adminExist(self,email:str):
+        try:
+            cursor = self.conn.cursor()
+            cursor.execute('''
+                          SELECT * FROM admin WHERE email=%s; 
+                           ''',(email,))
+            data = cursor.fetchall()
+            if data:
+                return True
+            else:
+                return False
+        except Exception as e:
+            return None
+        
+    def Update(self,email:str,password:str):
+        try:
+            cursor = self.conn.cursor()
+            cursor.execute('''
+                         UPDATE admin SET password=%s WHERE email=%s;  
+                           ''',(self.encrypt(password),email))
+            self.conn.commit()
+            return True
+        except Exception as e:
+            return False
+            
             
         
         
